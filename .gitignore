@@ -1,0 +1,9 @@
+# Pastas de ambiente e logs
+node_modules/
+*.log
+
+# Arquivos de sistema do Mac
+.DS_Store
+
+# Arquivos do Docker (opcional, se você não quiser versionar logs de build)
+*.tmp
