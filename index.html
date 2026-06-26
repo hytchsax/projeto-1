@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+        }
+        .terminal-box {
+            border: 2px solid #333;
+            padding: 2rem;
+            background: #000;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,255,0,0.2);
+        }
+        h1 { margin: 0; }
+        .user { color: #569cd6; }
+    </style>
+</head>
+<body>
+    <div class="terminal-box">
+        <p><span class="user">root@devops</span>:~$ cat welcome.txt</p>
+        <h1>Meu primeiro projeto Devops</h1>
+        <p>Desenvolvedor: <strong>Maicon Hytch</strong></p>
+        <p>Status: <span style="color: yellow;">[CONTAINER_RUNNING]</span></p>
+    </div>
+</body>
+</html>
