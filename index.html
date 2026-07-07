@@ -1,60 +1,935 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Maicon Hytch — Em construção</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maicon Dos Santos | Cloud & DevOps Engineer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root{--bg:#0f1724;--accent:#00c2a8;--muted:#94a3b8}
-        *{box-sizing:border-box}
-        body{margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;background:linear-gradient(135deg,#071029 0%,#0f1724 100%);color:#e6f0f6;min-height:100vh;display:flex;align-items:center;justify-content:center}
-        .container{padding:3rem;text-align:center;max-width:900px}
-        .name{font-size:clamp(2.5rem,8vw,6rem);font-weight:800;letter-spacing:-0.02em;color:#ffffff;margin:0}
-        .tagline{color:var(--muted);margin-top:0.5rem;font-size:1.125rem}
-        .card{margin-top:2rem;background:rgba(255,255,255,0.03);padding:1.5rem;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.04)}
-        .build{font-size:1.25rem;color:var(--accent);font-weight:600}
-        .small{color:var(--muted);margin-top:0.5rem}
-        .footer{margin-top:1.25rem}
-        .btn{display:inline-block;padding:0.6rem 1rem;background:var(--accent);color:#042427;border-radius:8px;text-decoration:none;font-weight:600}
-        .socials{margin-top:1rem;color:var(--muted)}
-        .socials a{color:var(--accent);text-decoration:none;font-weight:600}
-        form{margin-top:1rem;text-align:left;max-width:640px;margin-left:auto;margin-right:auto}
-        input,textarea{width:100%;padding:0.6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:inherit;margin-top:0.5rem}
-        textarea{min-height:120px;resize:vertical}
-        .form-row{display:flex;gap:0.75rem}
-        .form-row input{flex:1}
-        .submit{margin-top:0.75rem;display:inline-block;padding:0.6rem 1rem;background:#0ea5a4;color:#042427;border-radius:8px;border:none;font-weight:700;cursor:pointer}
-        @media (max-width:600px){.form-row{flex-direction:column}}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00d4ff;
+            --secondary: #0a0e27;
+            --accent: #1a1f3a;
+            --text-light: #e0e0e0;
+            --text-dark: #a0a0a0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            position: relative;
+            overflow: hidden;
+            margin-top: 60px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), #00a8cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            color: var(--secondary);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--primary);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+
+        /* Technical Skills */
+        .skills-section {
+            background: linear-gradient(135deg, rgba(26, 31, 58, 0.5) 0%, rgba(10, 14, 39, 0.5) 100%);
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            border-radius: 10px;
+            padding: 3rem;
+        }
+
+        .skill-category {
+            margin-bottom: 2.5rem;
+        }
+
+        .skill-category h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill-badge {
+            background: linear-gradient(135deg, var(--accent), rgba(0, 212, 255, 0.1));
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .skill-badge:hover {
+            background: linear-gradient(135deg, var(--primary), rgba(0, 212, 255, 0.3));
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.2);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, var(--accent), rgba(0, 212, 255, 0.05));
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .project-card:hover::before {
+            left: 100%;
+        }
+
+        .project-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-tag {
+            background: rgba(0, 212, 255, 0.1);
+            padding: 0.3rem 0.7rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+
+        .challenge {
+            margin-bottom: 1rem;
+        }
+
+        .challenge strong {
+            color: var(--primary);
+        }
+
+        .solution {
+            color: var(--text-dark);
+        }
+
+        .solution strong {
+            color: var(--text-light);
+        }
+
+        /* Certifications */
+        .certifications {
+            background: linear-gradient(135deg, rgba(26, 31, 58, 0.5) 0%, rgba(10, 14, 39, 0.5) 100%);
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .cert-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            padding: 1rem;
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .cert-item:hover {
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .cert-item i {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-top: 0.25rem;
+        }
+
+        .cert-item h4 {
+            margin-bottom: 0.3rem;
+        }
+
+        .cert-item p {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        /* Experience */
+        .experience-timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+            border-left: 3px solid var(--primary);
+            position: relative;
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 5px;
+            width: 13px;
+            height: 13px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        .timeline-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-item .date {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(26, 31, 58, 0.8) 0%, rgba(10, 14, 39, 0.8) 100%);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+
+        .contact-section h2 {
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 5px;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .contact-link:hover {
+            background: var(--primary);
+            color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.3rem;
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            color: var(--secondary);
+            transform: translateY(-5px) rotate(360deg);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(10, 14, 39, 0.8);
+            border-top: 1px solid rgba(0, 212, 255, 0.1);
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* Loading animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
     </style>
 </head>
 <body>
-    <main class="container">
-        <h1 class="name">Maicon Hytch</h1>
-        <p class="tagline">Hello — welcome to my personal website</p>
-        <div class="card" role="status" aria-live="polite">
-            <p class="build">Site under construction</p>
-            <p class="small">I'm working on this space. Come back soon for updates.</p>
-            <div class="socials">
-                <div>Instagram: <a href="https://instagram.com/maiconHytch" target="_blank" rel="noopener">@maiconHytch</a></div>
+    <!-- Navigation -->
+    <nav>
+        <a href="#home" class="logo">
+            <i class="fas fa-server"></i> Maicon
+        </a>
+        <ul>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Maicon Dos Santos</h1>
+            <h1>Cloud & DevOps Engineer</h1>
+            <p class="subtitle">Building scalable, automated, and observable cloud-native infrastructure.</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">
+                    <i class="fas fa-laptop-code"></i> View Projects
+                </a>
+                <a href="#contact" class="btn">
+                    <i class="fas fa-envelope"></i> Get In Touch
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">
+            <i class="fas fa-code"></i> Technical Proficiency
+        </h2>
+        <div class="skills-section">
+            
+            <div class="skill-category">
+                <h3><i class="fas fa-cloud"></i> Cloud Platforms</h3>
+                <div class="skill-tags">
+                    <span class="skill-badge"><i class="fab fa-aws"></i> AWS</span>
+                    <span class="skill-badge">EKS</span>
+                    <span class="skill-badge">EC2</span>
+                    <span class="skill-badge">IAM</span>
+                    <span class="skill-badge">VPC</span>
+                    <span class="skill-badge">CloudFormation</span>
+                </div>
             </div>
 
-            <form id="contact-form" action="https://formsubmit.co/hytchsax@gmail.com" method="POST">
-                <input type="hidden" name="_subject" value="New message from your website" />
-                <input type="hidden" name="_captcha" value="false" />
-                <label for="name">Name</label>
-                <input id="name" name="name" type="text" placeholder="Your name" required>
-                <div class="form-row">
-                    <div style="flex:1">
-                        <label for="email">Email</label>
-                        <input id="email" name="email" type="email" placeholder="you@example.com" required>
-                    </div>
+            <div class="skill-category">
+                <h3><i class="fas fa-cube"></i> Containers & Orchestration</h3>
+                <div class="skill-tags">
+                    <span class="skill-badge"><i class="fab fa-docker"></i> Docker</span>
+                    <span class="skill-badge"><i class="fab fa-kubernetes"></i> Kubernetes</span>
+                    <span class="skill-badge">EKS</span>
+                    <span class="skill-badge">Helm</span>
                 </div>
-                <label for="message">Message</label>
-                <textarea id="message" name="message" placeholder="Leave your message here" required></textarea>
-                <button class="submit" type="submit">Send</button>
-            </form>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-cogs"></i> Infrastructure as Code & Automation</h3>
+                <div class="skill-tags">
+                    <span class="skill-badge"><i class="fas fa-hammer"></i> Terraform</span>
+                    <span class="skill-badge">Bash</span>
+                    <span class="skill-badge">Python</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-arrows-spin"></i> CI/CD & Pipeline Orchestration</h3>
+                <div class="skill-tags">
+                    <span class="skill-badge"><i class="fab fa-gitlab"></i> GitLab CI</span>
+                    <span class="skill-badge">Pipeline Optimization</span>
+                    <span class="skill-badge">Deployment Automation</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-magnifying-glass"></i> Observability & Monitoring</h3>
+                <div class="skill-tags">
+                    <span class="skill-badge">EKS Monitoring</span>
+                    <span class="skill-badge">Log Analysis</span>
+                    <span class="skill-badge">Performance Tuning</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects">
+        <h2 class="section-title">
+            <i class="fas fa-rocket"></i> Featured Projects
+        </h2>
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <h3><i class="fas fa-server"></i> AWS Infrastructure Automation</h3>
+                <div class="project-meta">
+                    <span class="meta-tag">Terraform</span>
+                    <span class="meta-tag">CloudFormation</span>
+                    <span class="meta-tag">AWS</span>
+                </div>
+                <div class="challenge">
+                    <strong>🎯 Challenge:</strong>
+                    <p>Manual and inefficient infrastructure provisioning, resulting in slow deployments and error-prone processes.</p>
+                </div>
+                <div class="solution">
+                    <strong>✅ Solution:</strong>
+                    <p>Implementation of Infrastructure as Code using Terraform and CloudFormation, automating the entire provisioning process and <strong>reducing deployment time by 70%</strong>.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3><i class="fas fa-cubes"></i> Kubernetes Microservices Deployment</h3>
+                <div class="project-meta">
+                    <span class="meta-tag">Docker</span>
+                    <span class="meta-tag">Kubernetes</span>
+                    <span class="meta-tag">EKS</span>
+                </div>
+                <div class="challenge">
+                    <strong>🎯 Challenge:</strong>
+                    <p>Complex cluster management, manual scalability, and high downtime rate.</p>
+                </div>
+                <div class="solution">
+                    <strong>✅ Solution:</strong>
+                    <p>Containerization with Docker and orchestration via EKS with Helm, implementing auto-scaling and ensuring <strong>high availability with 99.9% uptime</strong>.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3><i class="fas fa-chart-line"></i> Observability Framework</h3>
+                <div class="project-meta">
+                    <span class="meta-tag">Monitoring</span>
+                    <span class="meta-tag">Log Analysis</span>
+                    <span class="meta-tag">EKS</span>
+                </div>
+                <div class="challenge">
+                    <strong>🎯 Challenge:</strong>
+                    <p>Difficulty diagnosing performance bottlenecks and production incidents.</p>
+                </div>
+                <div class="solution">
+                    <strong>✅ Solution:</strong>
+                    <p>Implementation of proactive observability framework for EKS environment, providing full stack visibility and <strong>reducing MTTR by 60%</strong>.</p>
+                </div>
+            </div>
 
         </div>
-    </main>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <h2 class="section-title">
+            <i class="fas fa-certificate"></i> Continuous Learning
+        </h2>
+        <div class="certifications">
+            <h3 style="margin-bottom: 2rem; color: var(--primary);">
+                AWS Certified Cloud Foundations & Specialized Knowledge Badges
+            </h3>
+            <p style="margin-bottom: 2rem; color: var(--text-dark);">
+                Demonstrating expertise across multiple AWS platform areas through certifications and specialized knowledge.
+            </p>
+            <div class="cert-list">
+                <div class="cert-item">
+                    <i class="fas fa-award"></i>
+                    <div>
+                        <h4>AWS Certified Cloud Practitioner</h4>
+                        <p>AWS Cloud Foundations</p>
+                    </div>
+                </div>
+                <div class="cert-item">
+                    <i class="fas fa-award"></i>
+                    <div>
+                        <h4>AWS Compute Specialist</h4>
+                        <p>Expertise in EC2, EKS, Lambda</p>
+                    </div>
+                </div>
+                <div class="cert-item">
+                    <i class="fas fa-award"></i>
+                    <div>
+                        <h4>AWS Serverless Specialist</h4>
+                        <p>Advanced Serverless Knowledge</p>
+                    </div>
+                </div>
+                <div class="cert-item">
+                    <i class="fas fa-award"></i>
+                    <div>
+                        <h4>AWS Observability Specialist</h4>
+                        <p>Advanced Monitoring & Logging</p>
+                    </div>
+                </div>
+                <div class="cert-item">
+                    <i class="fas fa-book"></i>
+                    <div>
+                        <h4>Kubernetes Associate (CKA)</h4>
+                        <p>Container Orchestration</p>
+                    </div>
+                </div>
+                <div class="cert-item">
+                    <i class="fas fa-book"></i>
+                    <div>
+                        <h4>Infrastructure as Code Expertise</h4>
+                        <p>Terraform & CloudFormation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title">
+            <i class="fas fa-briefcase"></i> Professional Background
+        </h2>
+        <div class="experience-timeline">
+            
+            <div class="timeline-item">
+                <h3>Cloud & DevOps Engineer</h3>
+                <p class="date">Currently | Latest Position</p>
+                <p>
+                    Specialized in <strong>system resilience and observability</strong>. Implementation of scalable AWS infrastructure 
+                    focused on automation, CI/CD pipeline optimization, and resolution of critical production incidents.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Infrastructure Management</h3>
+                <p class="date">Previous Experience</p>
+                <p>
+                    <strong>Solid operations foundation:</strong> Physical server management, critical issue troubleshooting,
+                    high-severity incident resolution. This experience provided deep expertise in resilience, 
+                    redundancy, and automation of complex processes.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Key Achievements</h3>
+                <p class="date">Highlights</p>
+                <p>
+                    ✅ IaC implementation that reduced provisioning time by 70%<br>
+                    ✅ Kubernetes architecture with 99.9% uptime<br>
+                    ✅ Observability system reducing MTTR by 60%<br>
+                    ✅ CI/CD pipeline automation with GitLab
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-section">
+            <h2 class="section-title" style="text-align: center; width: 100%;">
+                <i class="fas fa-handshake"></i> Let's Connect
+            </h2>
+            <p style="margin-bottom: 2rem; color: var(--text-dark);">
+                Open to discussions about Cloud projects, DevOps, Kubernetes, and Infrastructure as Code.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:hytchsax@gmail.com" class="contact-link">
+                    <i class="fas fa-envelope"></i> Email
+                </a>
+                <a href="https://www.linkedin.com/in/maiconhytchsantos" class="contact-link" target="_blank">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="https://github.com/hytchsax" class="contact-link" target="_blank">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+            <div style="margin-top: 2rem;">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Follow Me</h3>
+                <div class="social-icons">
+                    <a href="https://www.linkedin.com/in/maiconhytchsantos" class="social-icon" title="LinkedIn" target="_blank">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://github.com/hytchsax" class="social-icon" title="GitHub" target="_blank">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:hytchsax@gmail.com" class="social-icon" title="Email" target="_blank">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Maicon Dos Santos | Cloud & DevOps Engineer</p>
+        <p>Designed with <i class="fas fa-heart" style="color: var(--primary);"></i> for Tech Professionals</p>
+    </footer>
+
+    <script>
+        // Smooth scroll and active link highlighting
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Apply observer to project cards and skill items
+        document.querySelectorAll('.project-card, .skill-category, .timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Dynamic year in footer
+        document.addEventListener('DOMContentLoaded', () => {
+            const year = new Date().getFullYear();
+            // Year can be updated dynamically if needed
+        });
+    </script>
 </body>
 </html>
