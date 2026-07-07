@@ -82,7 +82,14 @@
             display: flex;
             gap: 2rem;
             list-style: none;
+            overflow-x: auto; /* allow horizontal scroll on small screens */
+            -webkit-overflow-scrolling: touch;
+            white-space: nowrap;
+            padding-bottom: 6px;
         }
+
+        /* Hide scrollbar on WebKit but keep scrollability */
+        nav ul::-webkit-scrollbar { display: none; }
 
         nav a {
             color: var(--text-light);
