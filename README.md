@@ -9,7 +9,7 @@ A modern, animated portfolio website showcasing cloud infrastructure expertise, 
 - 📱 Fully responsive (mobile, tablet, desktop)
 - 🚀 Optimized for performance
 - 🐳 Docker containerized
-- ⚡ Served via Nginx with gzip compression
+- ⚡ Served via Nginx
 
 ## 🛠️ Tech Stack
 
@@ -17,23 +17,25 @@ A modern, animated portfolio website showcasing cloud infrastructure expertise, 
 - **Icons:** Font Awesome 6.4.0
 - **Container:** Docker + Nginx Alpine
 - **Orchestration:** Docker Compose
+- **CI:** GitHub Actions (builds the Docker image on every push to `main`)
 
 ## 🚀 Quick Start
 
 ### Option 1: Using Docker Compose (Recommended)
 
 ```bash
-# Navigate to project directory
-cd "Meu primeiro projeto devops"
+# Clone and enter the project directory
+git clone https://github.com/hytchsax/projeto-1.git
+cd projeto-1
 
 # Build and run
-docker-compose up -d
+docker compose up -d
 
 # View logs
-docker-compose logs -f
+docker compose logs -f
 
 # Stop
-docker-compose down
+docker compose down
 ```
 
 Then open: **http://localhost**
@@ -57,11 +59,7 @@ docker rm maicon-portfolio
 Simply open `index.html` in your browser, or use Python's simple server:
 
 ```bash
-# Python 3
 python3 -m http.server 8000
-
-# Python 2
-python -m SimpleHTTPServer 8000
 ```
 
 Then open: **http://localhost:8000**
@@ -70,11 +68,16 @@ Then open: **http://localhost:8000**
 
 ```
 .
-├── index.html           # Main portfolio HTML
-├── Dockerfile           # Docker configuration
-├── docker-compose.yml   # Docker Compose setup
-├── .dockerignore        # Docker ignore rules
-└── README.md            # This file
+├── index.html              # Main portfolio HTML
+├── resume.html             # Resume page
+├── resume.pdf              # Resume (PDF)
+├── styles/                 # Stylesheets
+├── images/                 # Images
+├── dockerfile              # Docker configuration
+├── docker-compose.yml      # Docker Compose setup
+├── .github/workflows/      # GitHub Actions CI
+├── .gitignore              # Git ignore rules
+└── README.md               # This file
 ```
 
 ## 🌐 Sections
@@ -82,15 +85,16 @@ Then open: **http://localhost:8000**
 1. **Hero** - Impressive first impression with CTAs
 2. **Technical Skills** - Organized by category (Cloud, Containers, IaC, CI/CD, Observability)
 3. **Featured Projects** - Problem/Solution focused DevOps projects
-4. **Certifications** - AWS & Kubernetes certifications
+4. **Training** - AWS training and knowledge badges
 5. **Experience** - Professional background timeline
 6. **Contact** - Links to email, LinkedIn, GitHub
 
 ## 📊 Key Highlights
 
-- **AWS Infrastructure Automation** - 70% deployment time reduction
-- **Kubernetes Microservices** - 99.9% uptime architecture
-- **Observability Framework** - 60% MTTR reduction
+- **Containerized portfolio** - Static site packaged with Docker and served by Nginx Alpine
+- **Docker Compose setup** - One-command local run with a health check and restart policy
+- **CI pipeline** - GitHub Actions builds the Docker image and verifies the container starts on every push to `main`
+- **Cloud deployment practice** - Deployed to an Amazon EC2 instance with SSH key-pair access
 
 ## 🔗 Connect
 
@@ -100,7 +104,7 @@ Then open: **http://localhost:8000**
 
 ## 🛡️ Health Check
 
-The container includes a health check that verifies the service is running:
+The Docker Compose setup includes a health check that verifies the service is responding:
 
 ```bash
 docker ps  # Check container health status
@@ -108,9 +112,8 @@ docker ps  # Check container health status
 
 ## 📈 Performance
 
-- Gzip compression enabled for HTML, CSS, JS
+- Lightweight Nginx Alpine image
 - Optimized static file serving
-- Sub-second page load times
 - Responsive images and lazy loading ready
 
 ## 🔄 Deployment Ready
@@ -124,7 +127,7 @@ This portfolio is ready to deploy to:
 
 ## 📝 License
 
-Personal portfolio © 2024 Maicon Dos Santos
+Personal portfolio © 2026 Maicon Dos Santos
 
 ---
 
